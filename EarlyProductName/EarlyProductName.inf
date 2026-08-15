@@ -1,0 +1,47 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %ProviderName%
+CatalogFile = EarlyProductName.cat
+DriverVer   = 08/15/2026,1.3.0.0
+PnpLockdown = 1
+
+[DefaultInstall.NTamd64]
+OptionDesc = %ServiceDescription%
+CopyFiles  = Epn.CopyFiles
+
+[DefaultInstall.NTamd64.Services]
+AddService = EarlyProductName,0x00000000,Epn.Service
+
+[DestinationDirs]
+Epn.CopyFiles = 13
+
+[Epn.CopyFiles]
+EarlyProductName.sys
+
+[Epn.Service]
+DisplayName    = %ServiceDisplayName%
+Description    = %ServiceDescription%
+ServiceType    = 0x00000001
+StartType      = 0x00000000
+ErrorControl   = 0x00000001
+ServiceBinary  = %13%\EarlyProductName.sys
+LoadOrderGroup = Base
+AddReg         = Epn.Parameters
+
+[Epn.Parameters]
+HKR,Parameters,ProductName,0x00000000,%DefaultProductName%
+
+[SourceDisksNames]
+1 = %DiskName%,,,
+
+[SourceDisksFiles]
+EarlyProductName.sys = 1
+
+[Strings]
+ProviderName       = "Early Product Name Project"
+ServiceDisplayName = "Early System Product Name"
+ServiceDescription = "Maintains three SystemProductName registry projections during Windows boot"
+DefaultProductName = "Custom System Product"
+DiskName           = "Early System Product Name Driver"
